@@ -4,9 +4,9 @@
     {{ if hugo.IsDevelopment }}
       <link rel="stylesheet" href="{{ .RelPermalink }}">
     {{ else }}
-      {{ with . | fingerprint }}
-        <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
-      {{ end }}
+      {{/* 内联样式：CSS 是渲染阻塞资源，内联进 HTML 直接省掉一个 RTT。
+           本站 CSS 只有十几 KB（gzip 后），而在 GitHub Pages 上单次 RTT 常到秒级。 */}}
+      <style>{{ .Content | safeCSS }}</style>
     {{ end }}
   {{ end }}
 {{ end }}
@@ -17,9 +17,7 @@
     {{ if hugo.IsDevelopment }}
       <link rel="stylesheet" href="{{ .RelPermalink }}">
     {{ else }}
-      {{ with . | fingerprint }}
-        <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
-      {{ end }}
+      <style>{{ .Content | safeCSS }}</style>
     {{ end }}
   {{ end }}
 {{ end }}

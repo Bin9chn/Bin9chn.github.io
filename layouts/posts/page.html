@@ -53,12 +53,12 @@
             {{- $coverImg := false -}}
             {{- range (slice 360 720 1080) -}}
               {{- if ge $cover.Width . -}}
-                {{- $variant := $cover.Resize (printf "%dx webp q80" .) -}}
+                {{- $variant := $cover.Resize (printf "%dx webp q76" .) -}}
                 {{- $coverSrcset = $coverSrcset | append (printf "%s %dw" $variant.RelPermalink $variant.Width) -}}
                 {{- $coverImg = $variant -}}
               {{- end -}}
             {{- end -}}
-            {{- if not $coverImg -}}{{- $coverImg = $cover.Process "webp q80" -}}{{- end -}}
+            {{- if not $coverImg -}}{{- $coverImg = $cover.Process "webp q76" -}}{{- end -}}
             {{/* 窄屏（<lg）时封面会和标题上下堆叠，原来满宽会变成一张压住整屏的白卡片。
                  手机上收到 16rem、平板到 22rem（与桌面那一栏同宽），贴左侧内容栏对齐；
                  桌面断点起恢复原样，交给右侧那一栏控制宽度。 */}}
